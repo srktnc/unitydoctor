@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>unitydoctor</ToolCommandName>
+    <PackageId>Srktnc.UnityDoctor</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Serkan Tunç</Authors>
+    <Description>Scan Unity projects for missing scripts, duplicate GUIDs, import settings and assembly cycles.</Description>
+    <RepositoryUrl>https://github.com/srktnc/unitydoctor</RepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../README.md" Pack="true" PackagePath="/" />
+    <EmbeddedResource Include="../docs/index.html" LogicalName="report.html" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UnityDoctor · srktnc</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --accent: #76e2bb;
+        --muted: #a8b4c5;
+        --line: #33404f;
+        --panel: #18212d;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #101722;
+        color: #eef2fa;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+      }
+      main {
+        margin: auto;
+        width: min(1100px, 92%);
+        padding-bottom: 48px;
+      }
+      header,
+      nav,
+      .row,
+      .tools,
+      footer {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      header,
+      footer {
+        justify-content: space-between;
+        padding: 22px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 36px;
+        border-bottom: 0;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 4px;
+      }
+      a:hover {
+        text-decoration: none;
+      }
+      header strong,
+      .eyebrow,
+      small,
+      footer {
+        font:
+          600 12px ui-monospace,
+          monospace;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      header strong:before {
+        content: "";
+        display: inline-block;
+        width: 13px;
+        height: 13px;
+        background: var(--accent);
+        box-shadow:
+          6px -5px 0 -2px #101722,
+          6px -5px 0 0 var(--accent);
+        margin-right: 18px;
+      }
+      h1 {
+        letter-spacing: -0.055em;
+        font-size: clamp(42px, 7vw, 78px);
+        margin: 25px 0 0;
+        line-height: 1.2;
+      }
+      h2 {
+        letter-spacing: -0.03em;
+        font-size: 21px;
+        margin: 0 0 14px;
+      }
+      p {
+        color: var(--muted);
+        max-width: 78ch;
+        margin: 0.7em 0 1.35em;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        border: 1px solid #556375;
+        border-radius: 8px;
+        color: inherit;
+        background: #202d3d;
+        padding: 9px 14px;
+        max-width: 100%;
+      }
+      button,
+      select,
+      .upload {
+        cursor: pointer;
+      }
+      button:hover,
+      .upload:hover {
+        border-color: var(--accent);
+      }
+      button.active,
+      .upload {
+        background: var(--accent);
+        color: #101722;
+        border-color: var(--accent);
+        font-weight: 700;
+      }
+      .tools {
+        margin: 24px 0 16px;
+        gap: 8px;
+      }
+      .stats,
+      .split {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+      .split {
+        grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      }
+      section,
+      .stat {
+        min-width: 0;
+        padding: 20px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow-wrap: anywhere;
+      }
+      .stat b {
+        display: block;
+        font:
+          600 clamp(22px, 3vw, 30px) ui-monospace,
+          monospace;
+        color: var(--accent);
+        margin-top: 8px;
+      }
+      .row {
+        justify-content: space-between;
+        padding: 11px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+        gap: 5px;
+      }
+      .row span {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+      }
+      .row b {
+        font-family: monospace;
+        color: var(--accent);
+      }
+      .bar {
+        height: 6px;
+        border-radius: 10px;
+        background: var(--accent);
+        margin-top: 3px;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        touch-action: none;
+      }
+      #notice {
+        font:
+          13px ui-monospace,
+          monospace;
+        color: var(--accent);
+        margin: 14px 0;
+        overflow-wrap: anywhere;
+      }
+      .timeline {
+        max-height: 480px;
+        overflow: auto;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .chip {
+        padding: 5px 9px;
+        border-radius: 6px;
+        background: #26364a;
+        font-size: 12px;
+      }
+      @media (max-width: 540px) {
+        section,
+        .stat {
+          padding: 13px;
+        }
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        nav {
+          gap: 9px;
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <strong>srktnc / .NET 10</strong>
+        <nav>
+          <a href="https://github.com/srktnc/unitydoctor#readme">Guide</a
+          ><a href="https://github.com/srktnc/unitydoctor/releases/latest"
+            >Download ↗</a
+          >
+        </nav>
+      </header>
+      <h1>UnityDoctor</h1>
+      <p>
+        Scan Unity projects for missing scripts, duplicate GUIDs, import
+        settings and assembly cycles.
+      </p>
+      <div id="tools" class="tools"></div>
+      <div id="notice" role="status"></div>
+      <div id="stats" class="stats"></div>
+      <div id="view"></div>
+      <footer>v0.1.0 · MIT<span>Local processing · no uploads</span></footer>
+    </main>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id),
+        tools = $("tools"),
+        view = $("view"),
+        notice = $("notice");
+      function el(tag, parent, text, cls) {
+        const e = document.createElement(tag);
+        if (text !== undefined) e.textContent = text;
+        if (cls) e.className = cls;
+        if (parent) parent.append(e);
+        return e;
+      }
+      function button(text, fn, parent = tools) {
+        const b = el("button", parent, text);
+        b.onclick = fn;
+        return b;
+      }
+      function stats(values) {
+        $("stats").replaceChildren();
+        for (const [k, v] of Object.entries(values)) {
+          const a = el("div", $("stats"), undefined, "stat");
+          el("small", a, k);
+          el("b", a, v);
+        }
+      }
+      function panel(title, parent = view) {
+        let p = el("section", parent);
+        el("h2", p, title);
+        return p;
+      }
+      function row(p, k, v) {
+        let r = el("div", p, undefined, "row");
+        el("span", r, k);
+        el("b", r, v);
+        return r;
+      }
+      function sizes(v) {
+        let a = Math.abs(v),
+          i = 0;
+        while (a >= 1024 && i < 4) {
+          a /= 1024;
+          i++;
+        }
+        return (
+          (v < 0 ? "−" : "") +
+          a.toFixed(i ? 2 : 0) +
+          " " +
+          ["B", "KiB", "MiB", "GiB", "TiB"][i]
+        );
+      }
+      function bars(
+        title,
+        entries,
+        parent = view,
+        fmt = String,
+        sorted = true,
+      ) {
+        const p = panel(title, parent);
+        if (sorted) entries.sort((a, b) => b[1] - a[1]);
+        let max = 1;
+        for (const [, v] of entries) max = Math.max(max, Math.abs(v));
+        for (const [k, v] of entries.slice(0, 16)) {
+          row(p, k, fmt(v));
+          let b = el("div", p, undefined, "bar");
+          b.style.width = (100 * Math.abs(v)) / max + "%";
+          if (v < 0) b.style.background = "#ff9378";
+        }
+        return p;
+      }
+      const report = /*REPORT*/null;
+      const sample = {
+        assets: 642,
+        findings: [
+          [
+            "Error",
+            "Duplicate GUID",
+            "Assets/Prefabs/Door.prefab.meta",
+            "Same GUID as Assets/Archive/Door.prefab.meta",
+          ],
+          [
+            "Error",
+            "Missing script",
+            "Assets/Scenes/Town.unity",
+            "Line 408 has an empty MonoBehaviour script slot",
+          ],
+          ["Error", "Assembly", "Assets", "Cycle: Items → UI → Items"],
+          [
+            "Review",
+            "Texture size",
+            "Assets/World/Forest.png.meta",
+            "Maximum import size is 8192",
+          ],
+          [
+            "Review",
+            "Audio",
+            "Assets/Audio/Theme.wav.meta",
+            "PCM import setting",
+          ],
+          [
+            "Review",
+            "Mesh",
+            "Assets/Art/Tower.fbx.meta",
+            "Read/Write is enabled",
+          ],
+        ].map(([severity, kind, path, message]) => ({
+          severity,
+          kind,
+          path,
+          message,
+        })),
+      };
+      function render(d) {
+        const errors = d.findings.filter((f) => f.severity === "Error").length;
+        stats({
+          "Files scanned": d.assets,
+          Errors: errors,
+          Review: d.findings.length - errors,
+          Categories: new Set(d.findings.map((f) => f.kind)).size,
+        });
+        const controls = el("div", view, undefined, "tools"),
+          q = el("input", controls);
+        q.placeholder = "Filter by path or issue";
+        q.ariaLabel = "Filter findings";
+        const container = panel("Inspection results");
+        let active = "All";
+        const buttons = ["All", "Error", "Review"].map((label) =>
+          button(
+            label,
+            () => {
+              active = label;
+              draw();
+            },
+            controls,
+          ),
+        );
+        function draw() {
+          buttons.forEach((b) =>
+            b.classList.toggle("active", b.textContent === active),
+          );
+          container.replaceChildren();
+          const hits = d.findings.filter(
+            (f) =>
+              (active === "All" || active === f.severity) &&
+              [f.path, f.message, f.kind]
+                .join(" ")
+                .toLowerCase()
+                .includes(q.value.toLowerCase()),
+          );
+          el("h2", container, hits.length + " findings");
+          for (const f of hits.slice(0, 150)) {
+            const r = row(container, f.kind, f.severity);
+            r.lastChild.style.color =
+              f.severity === "Error" ? "#ffad87" : "var(--accent)";
+            el("div", container, f.path).style.marginTop = "12px";
+            el("p", container, f.message);
+          }
+          if (hits.length > 150)
+            el("p", container, "Showing the first 150 matches.");
+        }
+        q.oninput = draw;
+        draw();
+      }
+
+      function openReport(data, name) {
+        try {
+          view.replaceChildren();
+          $("stats").replaceChildren();
+          notice.textContent = name;
+          render(data);
+        } catch (e) {
+          notice.textContent =
+            "Unsupported report. Load a UnityDoctor JSON file.";
+          view.replaceChildren();
+        }
+      }
+      const pick = el("input", tools);
+      pick.type = "file";
+      pick.accept = ".json";
+      pick.hidden = true;
+      button("Open JSON", () => pick.click()).className = "upload";
+      button("Demo data", () => openReport(sample, "Sample data"));
+      pick.onchange = async () => {
+        const f = pick.files[0];
+        if (!f) return;
+        try {
+          if (f.size > 32000000) throw Error();
+          openReport(JSON.parse(await f.text()), f.name);
+        } catch {
+          notice.textContent = "Choose a valid JSON report under 32 MB.";
+        }
+        pick.value = "";
+      };
+      openReport(report ?? sample, report ? "Local report" : "Sample data");
+    </script>
+  </body>
+</html>
