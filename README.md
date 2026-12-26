@@ -4,6 +4,22 @@
 
 Scan Unity projects for missing scripts, duplicate GUIDs, import settings and assembly cycles.
 
+## Package installation
+
+Install the .NET 10 tool from [NuGet.org](https://www.nuget.org/packages/Srktnc.UnityDoctor/0.1.0).
+
+```sh
+dotnet tool install --global Srktnc.UnityDoctor --version 0.1.0
+```
+
+With [Homebrew](https://github.com/srktnc/homebrew-packages#homebrew), review the [formula](https://github.com/srktnc/homebrew-packages/blob/main/Formula/unitydoctor.rb) before trusting it.
+
+```sh
+brew tap srktnc/packages
+brew trust --formula srktnc/packages/unitydoctor
+brew install srktnc/packages/unitydoctor
+```
+
 ## Scan a Unity project
 
 Install the .NET 10 SDK. Download the release .nupkg into a directory named packages.
